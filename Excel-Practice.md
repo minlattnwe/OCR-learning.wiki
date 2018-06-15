@@ -15,14 +15,15 @@ For Each Sh In ThisWorkbook.Worksheets
         Set Loc = .Cells.Find(What:="Subtotal")
         If Not Loc Is Nothing Then
         Value = Loc.Previous.Value
-        If Sh.Name <> MySheet Then
-        Sheets(MySheet).Cells(Count, "B").Value = Value
+        If Sh.Name <> MySheet And Sh.Name <> "Org 11" And Sh.Name <> "Org 18" Then
+        Sheets(MySheet).Cells(Count + 1, "C").Value = Value
         Set LocName = .Cells.Find(What:="Name")
-        Sheets(MySheet).Cells(Count, "A").Value = "None"
+        Sheets(MySheet).Cells(Count + 1, "B").Value = "None"
         If Not LocName Is Nothing Then
         CusName = LocName.Offset(1).Value
-        Sheets(MySheet).Cells(Count, "A").Value = CusName
+        Sheets(MySheet).Cells(Count + 1, "B").Value = CusName
         End If
+        Call geteachbook(Sh.Name, MySheet, Count, Loc.Row)
         Count = Count + 1
         End If
         End If
@@ -31,6 +32,29 @@ For Each Sh In ThisWorkbook.Worksheets
     Set LocName = Nothing
 Next
 End Sub
+Sub geteachbook(getsheet As String, summarysheet As String, WriteRow As Integer, LastReadRow As Integer)
+Dim Loc As Range
+Dim LocBook As Range
+Dim i As Integer
+Dim BookName As String
+    With Sheets(getsheet).UsedRange
+        Set Loc = .Cells.Find(What:="Qty")
+        If Not Loc Is Nothing Then
+        If Loc.Row > 15 Then
+         For i = (Loc.Row + 1) To (LastReadRow - 1)
+         BookName = Sheets(getsheet).Cells(i, "B").Value
+         With Sheets(summarysheet).UsedRange
+                 Set LocBook = .Cells.Find(What:=BookName)
+        If Not LocBook Is Nothing Then
+            LocBook.Offset(WriteRow).Value = Sheets(getsheet).Cells(i, "E").Value
+            End If
+         End With
+          Next i
+        End If
+        End If
+    End With
+End Sub
+
 
 
 Sub SearchAllSheets()
@@ -45,7 +69,7 @@ Sub SearchAllSheets()
         With ws.UsedRange
             Set rFound = .Find(What:=strName, After:=.Cells(1, 1), LookIn:=xlValues, LookAt:=xlWhole)
             If Not rFound Is Nothing Then
-                Application.Goto rFound, True
+                Application.GoTo rFound, True
                 Exit Sub
             End If
         End With
@@ -87,3 +111,5 @@ For Each Sh In ThisWorkbook.Worksheets
 Next
 
 End Sub
+
+
