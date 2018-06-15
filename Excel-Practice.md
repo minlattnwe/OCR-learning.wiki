@@ -21,7 +21,14 @@ For Each Sh In ThisWorkbook.Worksheets
         Sheets(MySheet).Cells(Count + 1, "B").Value = "None"
         If Not LocName Is Nothing Then
         CusName = LocName.Offset(1).Value
-        Sheets(MySheet).Cells(Count + 1, "B").Value = CusName
+        'Sheets(MySheet).Cells(Count + 1, "B").Value = CusName
+       ' Sheets(MySheet).Cells(Count + 1, "B").Value = CusName
+        Sheets(MySheet).Hyperlinks.Add _
+        Anchor:=Sheets(MySheet).Cells(Count + 1, "B"), _
+        Address:="", _
+        SubAddress:="'" & Sh.Name & "'" & "!A1", _
+        TextToDisplay:=CusName
+    'ActiveSheet.Hyperlinks.Add Anchor:=Selection, Address:="", SubAddress:="'" & wSheet.Name & "'" & "!A1", TextToDisplay:=wSheet.Name
         End If
         Call geteachbook(Sh.Name, MySheet, Count, Loc.Row)
         Count = Count + 1
@@ -55,7 +62,10 @@ Dim BookName As String
     End With
 End Sub
 
-
+Sub GotoSummary()
+Worksheets("Overview").Visible = True
+Worksheets("Overview").Activate
+End Sub
 
 Sub SearchAllSheets()
     Dim ws As Worksheet
@@ -112,4 +122,19 @@ Next
 
 End Sub
 
-
+Sub CreateIndexSheet()
+    Dim wSheet As Worksheet
+    ActiveWorkbook.Sheets.Add(Before:=Worksheets(1)).Name = "Contents" 'Call whatever you like
+    Range("A1").Select
+    Application.ScreenUpdating = False 'Prevents seeing all the flashing as it updates the sheet
+    For Each wSheet In Worksheets
+        ActiveSheet.Hyperlinks.Add Anchor:=Selection, Address:="", SubAddress:=wSheet.Name & "!A1", TextToDisplay:=wSheet.Name
+        ActiveCell.Offset(1, 0).Select 'Moves down a row
+    Next
+    Range("A1").EntireColumn.AutoFit
+    Range("A1").EntireRow.Delete 'Remove content sheet from content list
+    Application.ScreenUpdating = True
+        ActiveSheet.Range("B" & lastrow).End(xlUp).Offset(4).Hyperlinks.Add Anchor:=Sheets(CodeName).Cells(1, 1), _
+                  Address:="", SubAddress:=Sh, TextToDisplay:=CodeName
+    ActiveSheet.Hyperlinks.Add Anchor:=Selection, Address:="", SubAddress:="'" & wSheet.Name & "'" & "!A1", TextToDisplay:=wSheet.Name
+End Sub
