@@ -1,7 +1,34 @@
 Option Explicit
-https://www.extendoffice.com/documents/excel/4188-how-to-follow-hyperlink-to-hidden-sheet-in-excel.html
+'Private Sub Worksheet_SelectionChange(ByVal Target As Range)
+''Updateby Extendoffice 20161109
+'    Application.ScreenUpdating = False
+'    On Error Resume Next
+'    If Target.Column = 2 Then
+'        Sheets(Target.Value).Visible = xlSheetVisible
+'        Sheets(Target.Value).Select
+'    End If
+'    Application.ScreenUpdating = True
+'End Sub
 
-https://www.extendoffice.com/documents/excel/4188-how-to-follow-hyperlink-to-hidden-sheet-in-excel.html
+Private Sub Worksheet_FollowHyperlink(ByVal Target As Hyperlink)
+   'Updateby Extendoffice 20161109
+    Application.ScreenUpdating = False
+    Dim strLinkSheet As String
+    If InStr(Target.SubAddress, "!") > 0 Then
+        strLinkSheet = Left(Target.SubAddress, InStr(1, Target.SubAddress, "!") - 1)
+        strLinkSheet = Trim(Replace(strLinkSheet, "'", "", 1, 2))
+    Else
+        strLinkSheet = Target.SubAddress
+    End If
+    Sheets(strLinkSheet).Visible = True
+    Sheets(strLinkSheet).Select
+    Application.ScreenUpdating = True
+End Sub
+ 
+'Private Sub Worksheet_Activate()
+'    On Error Resume Next
+'    Sheets(ActiveCell.Value2).Visible = False
+'End Sub
 Sub CopyIt()
 Dim Sh As Worksheet
 Dim Loc As Range
@@ -10,30 +37,37 @@ Dim Value As Integer
 Dim MySheet As String
 Dim Count As Integer
 Dim CusName As String
+Dim LocRow As Integer
+LocRow = 40
 Count = 2
 MySheet = ActiveSheet.Name
+ActiveSheet.Range("B3:V1000").ClearContents
 For Each Sh In ThisWorkbook.Worksheets
     With Sh.UsedRange
+
+        If Sh.Name <> MySheet And Sh.Name <> "Org 11" And Sh.Name <> "Org 18" And Sh.Name <> "books" And Sh.Name <> "Taw win Tun" _
+        And Sh.Name <> "Customer" Then
+        Set LocName = .Cells.Find(What:="Name")
         Set Loc = .Cells.Find(What:="Subtotal")
+        Value = 10000
         If Not Loc Is Nothing Then
         Value = Loc.Previous.Value
-        If Sh.Name <> MySheet And Sh.Name <> "Org 11" And Sh.Name <> "Org 18" Then
-        Sheets(MySheet).Cells(Count + 1, "C").Value = Value
-        Set LocName = .Cells.Find(What:="Name")
-        Sheets(MySheet).Cells(Count + 1, "B").Value = "None"
+        LocRow = Loc.Row
+        End If
         If Not LocName Is Nothing Then
         CusName = LocName.Offset(1).Value
-        'Sheets(MySheet).Cells(Count + 1, "B").Value = CusName
-       ' Sheets(MySheet).Cells(Count + 1, "B").Value = CusName
+        If CusName <> "" Then
         Sheets(MySheet).Hyperlinks.Add _
         Anchor:=Sheets(MySheet).Cells(Count + 1, "B"), _
         Address:="", _
         SubAddress:="'" & Sh.Name & "'" & "!A1", _
         TextToDisplay:=CusName
-    'ActiveSheet.Hyperlinks.Add Anchor:=Selection, Address:="", SubAddress:="'" & wSheet.Name & "'" & "!A1", TextToDisplay:=wSheet.Name
-        End If
-        Call geteachbook(Sh.Name, MySheet, Count, Loc.Row)
+        Call geteachbook(Sh.Name, MySheet, Count, LocRow)
+        Call AddCustomer(CusName)
+        Sheets(MySheet).Cells(Count + 1, "C").Value = Value
         Count = Count + 1
+        Sh.Visible = xlSheetVeryHidden
+        End If
         End If
         End If
     End With
@@ -65,8 +99,24 @@ Dim BookName As String
 End Sub
 
 Sub GotoSummary()
+ActiveSheet.Visible = xlSheetVeryHidden
 Worksheets("Overview").Visible = True
 Worksheets("Overview").Activate
+End Sub
+
+Sub AddCustomer(Name As String)
+Dim Loc As Range
+Dim LocBook As Range
+Dim Row As Integer
+Dim i As Integer
+Dim BookName As String
+    With Sheets("Customer").Range("B2:B1000")
+        Set Loc = .Cells.Find(What:=Name)
+        If Loc Is Nothing Then
+        Row = ActiveWorkbook.Worksheets("Customer").Range("B" & Rows.Count).End(xlUp).Row
+        Sheets("Customer").Cells(1, "B").Offset(Row).Value = Name
+        End If
+    End With
 End Sub
 
 Sub SearchAllSheets()
