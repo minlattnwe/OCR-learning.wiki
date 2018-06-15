@@ -1,5 +1,7 @@
 Option Explicit
+https://www.extendoffice.com/documents/excel/4188-how-to-follow-hyperlink-to-hidden-sheet-in-excel.html
 
+https://www.extendoffice.com/documents/excel/4188-how-to-follow-hyperlink-to-hidden-sheet-in-excel.html
 Sub CopyIt()
 Dim Sh As Worksheet
 Dim Loc As Range
