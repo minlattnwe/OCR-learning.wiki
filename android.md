@@ -11,3 +11,6 @@ mediaPlayer.start();
 https://stackoverflow.com/questions/5466882/android-play-mp3-file-from-raw-resource-on-click-of-a-textview
 
 https://stackoverflow.com/questions/10013246/android-play-mp3-from-byte-array
+
+https://www.coderanch.com/wiki/659924/Read-Doesnt
+https://coderanch.com/t/595110/read-audio-file-byte-array
