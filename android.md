@@ -6,3 +6,6 @@ fos.close();
 
 mediaPlayer = MediaPlayer.create(getApplicationContext(),Uri.fromFile(mp3File));
 mediaPlayer.start();
+
+
+https://stackoverflow.com/questions/5466882/android-play-mp3-file-from-raw-resource-on-click-of-a-textview
