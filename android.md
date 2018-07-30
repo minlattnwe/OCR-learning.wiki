@@ -16,3 +16,5 @@ https://www.coderanch.com/wiki/659924/Read-Doesnt
 https://coderanch.com/t/595110/read-audio-file-byte-array
 
 https://stackoverflow.com/questions/1972027/android-playing-mp3-from-byte
+
+https://stackoverflow.com/questions/10908552/play-byte-array-in-mediaplayer-android
