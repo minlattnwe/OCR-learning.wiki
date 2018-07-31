@@ -20,3 +20,9 @@ https://stackoverflow.com/questions/1972027/android-playing-mp3-from-byte
 https://stackoverflow.com/questions/10908552/play-byte-array-in-mediaplayer-android
 
 https://stackoverflow.com/questions/10013246/android-play-mp3-from-byte-array?lq=1
+
+https://stackoverflow.com/questions/45521917/how-to-play-sound-on-viewpager-swipe
+
+https://stackoverflow.com/questions/21249743/sound-play-on-viewpager
+https://stackoverflow.com/questions/21227194/viewpager-swipe-previous-sound
+https://stackoverflow.com/questions/21136954/want-to-play-sound-on-viewpager-swipe
