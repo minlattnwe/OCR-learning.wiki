@@ -26,3 +26,5 @@ https://stackoverflow.com/questions/45521917/how-to-play-sound-on-viewpager-swip
 https://stackoverflow.com/questions/21249743/sound-play-on-viewpager
 https://stackoverflow.com/questions/21227194/viewpager-swipe-previous-sound
 https://stackoverflow.com/questions/21136954/want-to-play-sound-on-viewpager-swipe
+
+http://patrick-iv.github.io/2015/05/04/drag-n-drop/
