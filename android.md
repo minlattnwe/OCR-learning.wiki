@@ -31,3 +31,5 @@ http://patrick-iv.github.io/2015/05/04/drag-n-drop/
 https://github.com/patrick-iv/DragNDropApp
 
 https://advancedrecyclerview.h6ah4i.com/
+https://github.com/jkozh/DragDropTwoRecyclerViews
+http://www.vogella.com/tutorials/AndroidDragAndDrop/article.html
