@@ -28,3 +28,4 @@ https://stackoverflow.com/questions/21227194/viewpager-swipe-previous-sound
 https://stackoverflow.com/questions/21136954/want-to-play-sound-on-viewpager-swipe
 
 http://patrick-iv.github.io/2015/05/04/drag-n-drop/
+https://github.com/patrick-iv/DragNDropApp
