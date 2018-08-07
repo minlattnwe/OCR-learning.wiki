@@ -37,3 +37,4 @@ https://blahti.wordpress.com/2011/10/03/drag-drop-for-android-gridview/
 https://stackoverflow.com/questions/13914609/viewpager-with-previous-and-next-page-boundaries
 https://stackoverflow.com/questions/36324480/adding-next-and-previous-buttons-to-viewpager
 https://stackoverflow.com/questions/8258759/getting-the-current-position-of-a-viewpager
+https://stackoverflow.com/questions/39377975/how-to-get-the-current-view-from-pageradapter-from-a-certain-position
