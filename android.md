@@ -34,3 +34,5 @@ https://advancedrecyclerview.h6ah4i.com/
 https://github.com/jkozh/DragDropTwoRecyclerViews
 http://www.vogella.com/tutorials/AndroidDragAndDrop/article.html
 https://blahti.wordpress.com/2011/10/03/drag-drop-for-android-gridview/
+https://stackoverflow.com/questions/13914609/viewpager-with-previous-and-next-page-boundaries
+https://stackoverflow.com/questions/36324480/adding-next-and-previous-buttons-to-viewpager
