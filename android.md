@@ -13,6 +13,16 @@ https://stackoverflow.com/questions/5466882/android-play-mp3-file-from-raw-resou
 https://stackoverflow.com/questions/10013246/android-play-mp3-from-byte-array
 
 https://www.coderanch.com/wiki/659924/Read-Doesnt
+
+https://stackoverflow.com/questions/6316937/how-can-i-use-speech-recognition-without-the-annoying-dialog-in-android-phones
+
+https://stackoverflow.com/questions/4559930/speechrecognizer-causes-anr-i-need-help-with-android-speech-api
+
+https://stackoverflow.com/questions/6316937/how-can-i-use-speech-recognition-without-the-annoying-dialog-in-android-phones
+
+https://stackoverflow.com/questions/4559930/speechrecognizer-causes-anr-i-need-help-with-android-speech-api
+
+https://developer.android.com/reference/android/speech/SpeechRecognizer
 https://coderanch.com/t/595110/read-audio-file-byte-array
 
 https://stackoverflow.com/questions/1972027/android-playing-mp3-from-byte
