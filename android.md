@@ -20,10 +20,13 @@ https://github.com/hiteshsahu/Android-TTS-STT
 
 https://stackoverflow.com/questions/6316937/how-can-i-use-speech-recognition-without-the-annoying-dialog-in-android-phones
 
+https://stackoverflow.com/questions/42494141/android-speech-recognition-api-does-not-work-in-android-7-nougat
+
 https://stackoverflow.com/questions/4559930/speechrecognizer-causes-anr-i-need-help-with-android-speech-api
 
 https://stackoverflow.com/questions/6316937/how-can-i-use-speech-recognition-without-the-annoying-dialog-in-android-phones
 
+https://stackoverflow.com/questions/48500077/recognizerintent-action-get-language-details-in-oreo
 https://stackoverflow.com/questions/4559930/speechrecognizer-causes-anr-i-need-help-with-android-speech-api
 
 https://developer.android.com/reference/android/speech/SpeechRecognizer
