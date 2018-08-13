@@ -14,6 +14,8 @@ https://stackoverflow.com/questions/10013246/android-play-mp3-from-byte-array
 
 https://www.coderanch.com/wiki/659924/Read-Doesnt
 
+http://www.androidhive.info/2014/07/android-speech-to-text-tutorial/
+
 https://github.com/hiteshsahu/Android-TTS-STT
 
 https://stackoverflow.com/questions/6316937/how-can-i-use-speech-recognition-without-the-annoying-dialog-in-android-phones
