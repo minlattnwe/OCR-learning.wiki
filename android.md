@@ -7,7 +7,9 @@ fos.close();
 mediaPlayer = MediaPlayer.create(getApplicationContext(),Uri.fromFile(mp3File));
 mediaPlayer.start();
 
-
+https://developer.android.com/training/multiscreen/screendensities
+https://stackoverflow.com/questions/23935810/mipmap-drawables-for-icons
+https://developer.android.com/training/multiscreen/screensizes
 https://stackoverflow.com/questions/5466882/android-play-mp3-file-from-raw-resource-on-click-of-a-textview
 
 https://stackoverflow.com/questions/10013246/android-play-mp3-from-byte-array
